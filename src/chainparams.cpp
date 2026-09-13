@@ -118,10 +118,28 @@ public:
         nDefaultPort = 8333;
         nPruneAfterHeight = 100000;
 
-        genesis = CreateGenesisBlock(1231006505, 2083236893, 0x1d00ffff, 1, 50 * COIN);
+        // Original AMLToken mainnet genesis recovered from AMLToken-Qt v1.3.0.
+        const char* amlGenesisTimestamp =
+            "The Times 18/Sep/2017 Google Joins India's cashless payments rush";
+
+        const CScript amlGenesisOutputScript =
+            CScript() << ParseHex(
+                "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb"
+                "649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+            ) << OP_CHECKSIG;
+
+        genesis = CreateGenesisBlock(
+            amlGenesisTimestamp,
+            amlGenesisOutputScript,
+            1505736000,
+            676078011,
+            0x1d00ffff,
+            1,
+            100
+        );
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"));
-        assert(genesis.hashMerkleRoot == uint256S("0x4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"));
+        assert(consensus.hashGenesisBlock == uint256S("0x00000000230d6b389555e80e4523a32343531448ddd15fbc29c0fdc11dbb1538"));
+        assert(genesis.hashMerkleRoot == uint256S("0x86f66413faa11cb678541c8b635a42845cefe9951ed528fb20e0306be22500d2"));
 
         // Note that of those with the service bits flag, most only support a subset of possible options
         vSeeds.emplace_back("seed.bitcoin.sipa.be", true); // Pieter Wuille, only supports x1, x5, x9, and xd
