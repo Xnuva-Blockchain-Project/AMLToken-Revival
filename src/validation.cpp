@@ -1026,15 +1026,19 @@ bool ReadBlockFromDisk(CBlock& block, const CBlockIndex* pindex, const Consensus
 
 CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
 {
+    // Recovered from preserved AMLToken-Qt v1.3.0 binary:
+    // block 1 carries the historical 145,000,000 AMLToken allocation.
+    if (nHeight == 1)
+        return 145000000 * COIN;
+
     int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
-    // Force block reward to zero when right shift is undefined.
-    if (halvings >= 64)
+
+    // Original AMLToken consensus returns 100 base units while the
+    // subsidy interval quotient is <= 63, and zero thereafter.
+    if (halvings > 63)
         return 0;
 
-    CAmount nSubsidy = 50 * COIN;
-    // Subsidy is cut in half every 210,000 blocks which will occur approximately every 4 years.
-    nSubsidy >>= halvings;
-    return nSubsidy;
+    return 100;
 }
 
 bool IsInitialBlockDownload()
