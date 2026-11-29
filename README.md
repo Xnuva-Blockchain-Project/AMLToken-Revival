@@ -8,6 +8,8 @@ The project has recovered and validated an authenticated historical AMLToken/ABT
 
 This repository exists to preserve the technical evidence, document the reconstruction, help locate any later surviving historical chain data, and restore network access without rewriting historical ownership.
 
+> **29 November 2026 — separate future engineering:** [Numoneta (NUMT)](https://github.com/Xnuva-Blockchain-Project/Numoneta) is the proposed independent continuation of this historical precursor ledger. This repository remains the preservation and evidence home. September stasis references are historical; the revival is now in planning/preservation, not production. No new chain, forced swap, mining launch or monetary change is authorised.
+
 ## Important status
 
 **This is not a replacement blockchain and it is not a new token launch.**
