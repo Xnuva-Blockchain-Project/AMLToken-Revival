@@ -1,5 +1,11 @@
 # AMLToken Revival
 
+## Legacy source freeze — 3 December 2026
+
+**All future engineering has moved to [Numoneta](https://github.com/Xnuva-Blockchain-Project/Numoneta).** AMLToken-Revival is designated for read-only archival as the historical preservation and recovery evidence repository. The pre-freeze default branch checkpoint is `4d4053767ba4a96dc36dbb87b76dca432bf49c64`; the historical reconstruction reference is `8b821d120b6331cb9ac83c764863e032f567b776`. Both remain preserved in this repository. Their direct Git ancestry in Numoneta has not yet been verified.
+
+The freeze does not shut down archival/discovery nodes, alter the recovered ledger through block 175168, change historical ownership, or authorise any production launch. Historical recovery, outstanding reproducibility work (including issue #3), later-chain evidence and restitution enquiries should continue through [Numoneta issues](https://github.com/Xnuva-Blockchain-Project/Numoneta/issues). Never publish private wallet material. Numoneta remains subject to independent Golden Standard qualification.
+
 > **Public Technical Preview — updated 14 September 2026**
 
 AMLToken Revival is an independent preservation and recovery project for the historical native **AMLToken/ABTC precursor blockchain**.
